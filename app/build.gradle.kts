@@ -5,7 +5,6 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
-
 android {
     namespace = "com.misterfrog.weatherwiseai"
     compileSdk {
