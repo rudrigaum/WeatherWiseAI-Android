@@ -1,0 +1,53 @@
+
+# WeatherWise AI - Git Attributes
+# Normalize text files and preserve binary assets.
+
+# Automatically detect text files.
+* text=auto
+
+# Kotlin and Gradle.
+*.kt text eol=lf
+*.kts text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.toml text eol=lf
+
+# Android resources and configuration.
+*.xml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Documentation and scripts.
+*.md text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Windows scripts.
+*.bat text eol=crlf
+
+# Images and binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.pdf binary
+
+# Fonts.
+*.ttf binary
+*.otf binary
+
+# Android build artifacts and libraries.
+*.apk binary
+*.aab binary
+*.aar binary
+*.jar binary
+
+# Signing assets.
+*.jks binary
+*.keystore binary
+
+# Archives.
+*.zip binary

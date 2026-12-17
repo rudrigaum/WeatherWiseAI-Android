@@ -1,12 +1,13 @@
+
 # WeatherWise AI 🌤️
 
 **Plan smarter. Let the weather guide your decisions.**
 
-WeatherWise AI is a native Android application designed to help people plan everyday activities, events, and travel using weather data and AI-powered contextual recommendations.
+WeatherWise AI is a native Android application designed to help people plan activities, events, and travel using meteorological data and AI-powered contextual recommendations.
 
-Rather than simply displaying temperatures and forecasts, WeatherWise AI aims to transform reliable meteorological information into practical guidance.
+Instead of simply displaying weather forecasts, the application aims to transform reliable weather information into practical guidance.
 
-> **Project Status:** Early development. The initial Android project, Gradle configuration, and testing infrastructure are available. The application currently displays the default Jetpack Compose template. Weather data integration, AI features, navigation, and the custom Design System are not yet implemented.
+> **Project Status:** Early development. The Android foundation, Design System v1.0, code quality tooling, and CI pipeline are implemented. The initial Home screen and type-safe main navigation were merged into `main` through [PR #6](https://github.com/rudrigaum/WeatherWiseAI-Android/pull/6). Weather data remains demonstrative. Real meteorological data and AI integration are not implemented yet.
 
 ## Overview
 
@@ -17,156 +18,211 @@ WeatherWise AI aims to answer questions such as:
 - "Should I bring a jacket to a concert next month?"
 - "Is tomorrow a good day to visit the beach?"
 
-The application will interpret user intentions, identify relevant dates and locations, retrieve appropriate meteorological information, and provide recommendations grounded in validated weather data.
+The application aims to interpret user intentions, identify relevant dates and locations, retrieve appropriate meteorological information, and provide recommendations grounded in validated data.
 
-The project also demonstrates native Android engineering, AI integration, software architecture, accessibility, and automated testing.
+The project demonstrates native Android development, software architecture, accessibility, automated testing, and the responsible integration of AI.
+
+## Current Implementation
+
+### Android Foundation
+
+- Kotlin and Jetpack Compose with Material 3.
+- Minimum Android version: API 26 (Android 8.0).
+- Design System v1.0 with semantic colors, typography, spacing, shapes, and reusable components.
+- Light Mode and Dark Mode support.
+- Gradle Kotlin DSL and Version Catalog.
+- ktlint and Android Lint.
+- GitHub Actions for formatting, lint, build, and unit tests.
+- JUnit 4 and AndroidX Compose UI Testing infrastructure.
+
+### Home Screen
+
+The initial Home implementation includes:
+
+- Weather overview with demonstrative values.
+- Hourly weather presentation.
+- Daily activity suggestion.
+- City selection and device location actions with informational feedback.
+- Primary "Plan with AI" action.
+- Main navigation for Home, Planner, and Forecast.
+- Placeholder content for unfinished destinations.
+- Instrumented tests covering the main navigation flows.
+
+**Important:** All current weather values are illustrative and must not be interpreted as live observations or forecasts.
+
+The application explicitly identifies demonstration data.
+
+Manual city selection and device location access are not implemented yet. Their current actions do not request location permissions.
+
+### Navigation
+
+Navigation uses Jetpack Navigation Compose with Kotlin Serialization and type-safe destinations.
+
+The application defines four destinations:
+
+- `AppDestination.Home`
+- `AppDestination.Planner`
+- `AppDestination.Forecast`
+- `AppDestination.AiAnalysis`
+
+The bottom navigation contains three tabs: Home, Planner, and Forecast.
+
+AI Analysis is intended to be accessed through the Planner flow, rather than through a separate bottom navigation tab.
+
+The Home planning action currently navigates to the Planner placeholder.
 
 ## Planned MVP
 
 ### Home
 
-- Current weather conditions for the selected location.
-- Hourly weather overview.
-- Contextual activity suggestions.
-- Optional approximate device location.
-- Manual city selection.
+Display current weather conditions, hourly forecasts, contextual suggestions, and location controls using real meteorological data.
 
 ### AI Planner
 
-- Free-form natural language questions.
-- Optional activity suggestion shortcuts.
-- Interpretation of dates, locations, and activities.
-- Clarification requests when essential information is missing.
-- Explicit locations and dates take precedence over device location.
+- Accept free-form natural language questions.
+- Provide optional activity suggestions.
+- Interpret dates, locations, and user intentions.
+- Request clarification when essential information is missing.
+- Prioritize explicitly provided locations and dates over device location.
 
 ### AI Analysis
 
-- Context-aware weather recommendations.
-- Structured results rendered through native UI components.
-- Explanations grounded in validated meteorological data.
-- Weather source attribution.
-- Clear communication of uncertainty and unavailable information.
+- Present contextual recommendations grounded in validated weather data.
+- Render structured results through native components.
+- Explain relevant weather conditions and uncertainty.
+- Attribute meteorological information to its sources.
+- Handle unavailable or incomplete information transparently.
 
 ### Forecast
 
-- Hourly and daily weather forecasts.
-- Relevant meteorological indicators.
-- Historical weather information for dates outside the forecast horizon.
-- Clear distinction between forecasts, historical information, and unavailable data.
-
-The main navigation will contain three destinations: Home, Planner, and Forecast. AI Analysis will be accessed through the Planner flow.
+- Display detailed hourly and daily forecasts.
+- Present relevant meteorological indicators.
+- Use clearly labeled historical information when appropriate.
+- Distinguish historical observations from future forecasts.
 
 ## Technology Stack
 
 | Category | Technology | Status |
 |---|---|---|
-| Language | Kotlin | Configured |
-| User Interface | Jetpack Compose + Material 3 | Configured |
+| Language | Kotlin 2.2.10 | Configured |
+| User Interface | Jetpack Compose + Material 3 | Implemented |
 | IDE | Android Studio 2026.2.2 Patch 1 | Development environment |
 | Gradle | 9.6.0 | Configured |
 | Android Gradle Plugin | 9.5.2 | Configured |
 | Compose BOM | 2026.02.01 | Configured |
-| Gradle Daemon JVM | Java 25 | Configured |
-| Java Source/Target Compatibility | Java 17 | Configured |
-| Minimum Android Version | API 26 / Android 8.0 | Configured |
+| Gradle JVM | Java 25 | Configured |
+| Java Source/Target | Java 17 | Configured |
+| Minimum Android Version | API 26 | Configured |
 | Compile SDK | API 37 | Configured |
 | Target SDK | API 37 | Configured |
-| Architecture | Clean Architecture + MVVM | Planned |
-| State Management | StateFlow + UDF | Planned |
-| Concurrency | Kotlin Coroutines + Flow | Planned |
-| Navigation | Navigation Compose with type-safe routes | Planned |
+| Design System | Compose + MaterialTheme | Implemented |
+| Architecture | Clean Architecture + MVVM | Incremental adoption |
+| State Management | StateFlow + UDF | Planned for stateful features |
+| Navigation | Navigation Compose 2.10.2 | Implemented |
+| Route Serialization | Kotlin Serialization | Implemented |
 | Dependency Injection | Hilt + constructor injection | Planned |
 | Weather Provider | Open-Meteo | Planned |
 | AI Integration | Secure backend / API gateway | Planned |
 | Networking | Retrofit/OkHttp or Ktor | Under evaluation |
 | Local Persistence | Room, if required | Under evaluation |
-| Unit Testing | JUnit 4 | Initial dependency configured |
-| UI Testing | Compose UI Test + AndroidX Test | Initial dependencies configured |
-| Code Quality | Android Lint | Available |
-| Formatting | ktlint | Planned |
-| CI/CD | GitHub Actions | Planned |
+| Unit Testing | JUnit 4 | Configured |
+| UI Testing | Compose UI Test + AndroidX Test | Navigation tests implemented |
+| Code Quality | Android Lint | Configured |
+| Formatting | ktlint | Configured |
+| CI | GitHub Actions | Implemented |
 | Static Analysis | SonarQube Cloud | Under evaluation |
-
-The Version Catalog currently declares Kotlin Compose plugin version 2.2.10. Kotlin and Android Gradle Plugin compatibility will be reviewed before further build-tooling changes.
 
 The project prioritizes native Android components and avoids unnecessary external dependencies.
 
 ## Architecture
 
-WeatherWise AI will follow **Clean Architecture + MVVM**, with Unidirectional Data Flow (UDF).
+WeatherWise AI follows an incremental **Clean Architecture + MVVM** approach with Unidirectional Data Flow (UDF).
 
-The intended architecture separates three principal responsibilities.
+The architecture separates responsibilities into Domain, Data, and Presentation as real requirements are implemented.
 
 ### Domain
 
+Planned responsibilities:
+
 - Business entities and rules.
-- Use cases when meaningful.
-- Repository contracts when dependency inversion is needed.
+- Meaningful use cases.
+- Repository contracts where dependency inversion is needed.
 - Domain-specific error handling.
-- Testable weather interpretation and validation rules.
+- Deterministic weather validation and interpretation rules.
 
 ### Data
 
-- API clients and remote data sources.
+Planned responsibilities:
+
+- API clients and data sources.
 - Network DTOs and serialization.
 - Explicit DTO-to-domain mapping.
 - Repository implementations.
-- Infrastructure error translation.
+- Translation of infrastructure errors.
 
 ### Presentation
 
-- Jetpack Compose screens and reusable components.
-- ViewModels exposing immutable `StateFlow<UiState>`.
-- Private mutable state within ViewModels.
-- Stateless UI components where practical.
+Current and planned responsibilities:
+
+- Jetpack Compose screens.
+- Reusable Design System components.
+- Presentation models and UI state.
 - Navigation callbacks and user interactions.
-- Loading, success, empty, and error states.
+- ViewModels exposing immutable `StateFlow<UiState>` when stateful features are introduced.
+- Lifecycle-aware state collection.
 
-### State Management
+### Current Architecture
 
-The application will follow Unidirectional Data Flow:
+The project currently uses a single Gradle module: `:app`.
 
-- UI state flows from ViewModels to Composables.
-- User events flow from Composables to their handlers.
-- ViewModels coordinate presentation logic and domain operations.
-- UI state collection respects the Android lifecycle.
+The implemented UI foundation includes:
 
-Navigation will use type-safe destinations based on Kotlin Serialization.
+- `MainActivity` as the application entry point and navigation integration.
+- `AppNavHost` for destination registration.
+- `AppBottomBar` for bottom navigation.
+- `AppDestination` for type-safe destinations.
+- `HomeScreen` as a stateless Composable.
+- `HomeUiModel` and `HourlyForecastUiModel` as presentation models.
+- `HomeDemoData` as an isolated demonstration fixture.
 
-Dependency injection will favor constructor injection with Hilt where appropriate.
+The current implementation does not yet require a weather repository, network data source, or Home ViewModel.
 
-The initial application uses a single Gradle module, `:app`. Additional modules will be introduced only when their benefits justify the additional build complexity.
+Domain and Data components will be introduced when real weather integration and business rules require them.
 
-The architecture will evolve incrementally rather than introducing unnecessary abstractions before concrete requirements exist.
+Dependencies should be injected explicitly, with Hilt introduced when appropriate.
 
-## Weather Data and AI Integration
+The architecture prioritizes testability and clear responsibility boundaries over premature abstraction.
 
-WeatherWise AI plans to use [Open-Meteo](https://open-meteo.com/) for weather forecasts and historical meteorological information.
+## Weather Data and AI
 
-Forecast availability depends on the supported forecasting model and endpoint, with some forecasts extending up to 16 days.
+Open-Meteo is the planned initial provider for weather forecasts and historical meteorological information.
 
-For requests outside the available forecast horizon, the application must provide clearly labeled historical context rather than an exact future prediction.
+The application must distinguish between:
+
+- Forecast data within the provider's supported forecast horizon.
+- Historical meteorological information.
+- Missing or unavailable weather data.
+
+Some supported forecast configurations extend up to 16 days, depending on the endpoint and model.
+
+Historical information must never be represented as an exact forecast for a future event.
 
 ### Planned AI Analysis Flow
 
-1. The user describes an activity or event.
-2. The system identifies the relevant intent, date, time, and location.
-3. Appropriate weather information is retrieved.
-4. Deterministic rules validate weather measurements and relevant conditions.
-5. The AI generates contextual explanations based on validated facts.
-6. The application renders a structured, source-aware result.
+1. Interpret the user's question.
+2. Identify relevant dates, locations, and activities.
+3. Retrieve appropriate meteorological information.
+4. Validate weather facts and deterministic business rules.
+5. Generate contextual explanations using validated data.
+6. Display structured results with source attribution.
 
-### AI Safety and Reliability
+AI-generated responses must not invent temperatures, precipitation probabilities, event schedules, or data sources.
 
-- The AI must not invent temperatures, precipitation probabilities, event schedules, or data sources.
-- Historical weather information must never be presented as an exact future forecast.
-- Essential ambiguities must trigger clarification when necessary.
-- Structured backend responses must be validated.
-- Timeouts, cancellation, network errors, and malformed responses must be handled.
-- Private AI provider credentials must never be embedded in the Android application.
-- The backend provider, request limits, and budget are still to be determined.
+The MVP does not independently verify whether a referenced sporting event, concert, or other activity is scheduled.
 
-The initial MVP will not independently verify whether a referenced concert, football match, or other event is actually scheduled.
+AI integration will use a backend or API gateway. Private provider credentials must not be embedded in the Android application.
+
+The backend implementation, AI provider, request limits, and budget remain to be defined.
 
 ## Privacy and Security
 
@@ -174,116 +230,179 @@ Privacy is a core architectural requirement.
 
 - Device location access will be optional.
 - Approximate location will be preferred when sufficient.
-- Location permission will only be requested in the context of a relevant feature.
-- Users will be able to select cities manually.
+- Users will be able to select a city manually.
+- Location permissions will be requested only when relevant.
 - Background location tracking is outside the MVP scope.
 - Explicit locations in user questions will take precedence over device location.
-- Unnecessary personal information and precise coordinates will not be sent to AI services.
-- Private backend and AI provider credentials will not be embedded in the APK.
+- Only necessary contextual information should be transmitted to external services.
+- Private backend and AI credentials must not be embedded in the APK.
+- Backend responses must be validated before use.
+- Network errors, timeouts, cancellation, and malformed responses must be handled.
 
 ## Accessibility and Localization
 
-The application will prioritize:
+The application prioritizes:
 
-- TalkBack-compatible semantics and content descriptions.
-- Scalable typography and accessible layouts.
-- Sufficient text and interface contrast.
+- TalkBack-compatible semantics.
+- Accessible labels and navigation.
+- Scalable typography.
+- Sufficient contrast.
 - Accessible touch targets.
-- Clear loading, empty, and error states.
-- Meaningful feedback for interactive components.
-- Brazilian Portuguese localization.
-- Light and Dark Mode support.
+- Light Mode and Dark Mode support.
+- Brazilian Portuguese interface content.
+- Meaningful loading, empty, and error states.
 
-Accessibility will be considered throughout implementation rather than added only after the visual features are completed.
+Accessibility must be considered during implementation and validated as the feature set evolves.
 
 ## Getting Started
 
 ### Requirements
 
 - Android Studio with Jetpack Compose support.
-- Android SDK API 37 installed.
-- A compatible JDK and Gradle environment.
-- An Android emulator or physical device running Android 8.0 or later.
+- Android SDK API 37.
+- A compatible JDK.
+- Android emulator or physical device running Android 8.0 or later.
 - Git.
 
-The project uses the Gradle Wrapper and declares Java 25 for its Gradle Daemon. Java source and target compatibility are configured for Java 17.
+The project uses the Gradle Wrapper.
 
-### Clone the Repository
+The development baseline uses Java 25 for the Gradle runtime and Java 17 source/target compatibility.
 
-1. Run `git clone https://github.com/rudrigaum/WeatherWiseAI-Android.git`.
-2. Run `cd WeatherWiseAI-Android`.
-3. Open the project directory in Android Studio.
-4. Allow Gradle synchronization to finish.
-5. Select an Android emulator or compatible physical device.
-6. Build and run the `app` configuration.
+### Clone
 
-The application currently displays the default Jetpack Compose template.
+```bash
+git clone https://github.com/rudrigaum/WeatherWiseAI-Android.git
+cd WeatherWiseAI-Android
+```
+
+### Open and Run
+
+1. Open the repository in Android Studio.
+2. Allow Gradle synchronization to complete.
+3. Select a compatible emulator or physical device.
+4. Run the `app` configuration.
+
+The current Home screen displays demonstrative weather values.
+
+Live forecasts and AI recommendations are not yet available.
 
 ### Command-Line Build
 
-Run `./gradlew :app:assembleDebug` from the repository root.
+```bash
+./gradlew :app:assembleDebug
+```
+
+## Code Quality
+
+### ktlint
+
+```bash
+./gradlew :app:ktlintCheck
+```
 
 ### Android Lint
 
-Run `./gradlew :app:lintDebug`.
+```bash
+./gradlew :app:lintDebug
+```
+
+### Git Whitespace Validation
+
+```bash
+git diff --check
+```
+
+The repository uses `.editorconfig` for editor conventions and `.gitattributes` for Git file handling.
+
+## Testing
 
 ### Unit Tests
 
-Run `./gradlew :app:testDebugUnitTest`.
+```bash
+./gradlew :app:testDebugUnitTest
+```
 
 ### Instrumented Tests
 
-With a compatible emulator or physical device connected, run `./gradlew :app:connectedDebugAndroidTest`.
+Start a compatible Android emulator or connect a physical device.
 
-The initial Debug build, unit test Gradle task, and Android Lint task were validated locally. Instrumented tests have not yet been confirmed.
+Confirm that Android Debug Bridge recognizes the device:
 
-Meaningful feature-specific test coverage will be introduced as implementation progresses.
+```bash
+adb devices -l
+```
 
-## Testing Strategy
+Run:
 
-The planned testing strategy prioritizes:
+```bash
+./gradlew :app:connectedDebugAndroidTest
+```
 
-- Domain business rules and use cases.
-- Weather DTO mapping and data validation.
+Instrumented navigation tests are implemented in `MainNavigationTest`.
+
+The test scenarios include:
+
+- Switching between Home, Planner, and Forecast.
+- Navigating from the Home planning action to Planner.
+- Returning from Planner to Home through system Back navigation.
+
+These tests use Compose UI Testing, AndroidX Test, and Espresso.
+
+Instrumented tests require a running device and are not part of the default GitHub Actions workflow.
+
+### Testing Strategy
+
+Future automated tests will prioritize:
+
+- Domain rules and use cases.
+- Weather DTO mapping and validation.
 - ViewModel state transitions.
 - Coroutines and Flow behavior.
 - Location permission handling.
 - Date and location interpretation.
-- Network failures and retry behavior.
+- Network failures and recovery.
 - AI response validation.
-- Navigation and accessibility semantics.
+- Accessibility semantics.
 
-Unit tests will use controlled dependencies, test dispatchers, and fakes where appropriate.
+Controlled dependencies, fixtures, fakes, and test dispatchers should be introduced where appropriate.
 
-Compose UI tests will cover critical user flows, loading states, failures, retry actions, and accessible interactions.
+Equivalent backend contract fixtures may be shared across Android and iOS without sharing native application code.
 
-Shared API contract fixtures may be used to validate equivalent backend behavior across Android and iOS without sharing native application source code.
+## Continuous Integration
+
+GitHub Actions validates pull requests targeting `main` and pushes to `main`.
+
+The Android CI workflow performs:
+
+- Kotlin formatting verification.
+- Android Lint.
+- Debug APK build.
+- Unit tests.
+
+Instrumented tests are executed separately on a connected Android device or emulator.
 
 ## Roadmap
 
 ### Foundation
 
-- [x] Create the Android application using the Empty Activity template.
+- [x] Create the native Android project.
 - [x] Configure Kotlin and Jetpack Compose.
-- [x] Configure the Gradle Wrapper and Version Catalog.
-- [x] Set minimum SDK to API 26.
-- [x] Configure Java 17 source and target compatibility.
+- [x] Configure Gradle and Version Catalog.
+- [x] Configure Android SDK compatibility.
 - [x] Initialize the Git repository.
 - [x] Configure `.gitignore`.
-- [x] Validate the initial Debug build.
-- [x] Validate the initial unit test Gradle task.
-- [x] Validate Android Lint.
-- [ ] Complete project documentation and repository governance.
-- [ ] Review Kotlin and Android Gradle Plugin compatibility.
-- [ ] Configure ktlint.
-- [ ] Configure GitHub Actions.
+- [x] Configure ktlint.
+- [x] Configure GitHub Actions.
+- [x] Implement Design System v1.0.
+- [ ] Complete repository governance.
 - [ ] Evaluate SonarQube Cloud integration.
 
 ### Application
 
-- [ ] Implement Design System v1.0.
-- [ ] Implement type-safe main navigation.
-- [ ] Implement the Home screen.
+- [x] Implement the initial Home interface.
+- [x] Implement type-safe main navigation.
+- [x] Implement bottom navigation for three tabs.
+- [x] Add instrumented navigation tests.
 - [ ] Integrate Open-Meteo forecasts.
 - [ ] Implement manual city selection.
 - [ ] Implement optional approximate device location.
@@ -291,7 +410,7 @@ Shared API contract fixtures may be used to validate equivalent backend behavior
 - [ ] Integrate the secure AI backend.
 - [ ] Implement the AI Analysis screen.
 - [ ] Implement detailed forecasts and historical weather views.
-- [ ] Add comprehensive automated tests.
+- [ ] Expand automated test coverage.
 - [ ] Validate accessibility across critical flows.
 - [ ] Improve error handling, cancellation, and recovery behavior.
 
@@ -302,7 +421,7 @@ WeatherWise AI is being developed as two independent native applications:
 - **Android:** Kotlin and Jetpack Compose.
 - **iOS:** Swift and SwiftUI.
 
-Both applications will share product requirements, meteorological interpretation rules, and backend API contracts while preserving platform-native architectures and user interfaces.
+Both applications share product goals, functional requirements, and planned backend contracts while preserving their platform-native architectures and UI implementations.
 
 The iOS application is maintained separately in the [WeatherWiseAI-iOS repository](https://github.com/rudrigaum/WeatherWiseAI-iOS).
 
@@ -315,7 +434,6 @@ The iOS application is maintained separately in the [WeatherWiseAI-iOS repositor
 - Unidirectional Data Flow.
 - Explicit dependency injection.
 - Testable business logic.
-- Native Android development practices.
 - Accessibility by design.
 - Privacy and security by design.
 - Structured concurrency and lifecycle awareness.
