@@ -32,6 +32,7 @@ import com.misterfrog.weatherwiseai.core.navigation.AppNavHost
 import com.misterfrog.weatherwiseai.core.navigation.AppTab
 import com.misterfrog.weatherwiseai.features.home.presentation.HomeScreen
 import com.misterfrog.weatherwiseai.features.home.presentation.demo.HomeDemoData
+import com.misterfrog.weatherwiseai.features.planner.presentation.PlannerScreen
 import com.misterfrog.weatherwiseai.ui.theme.WeatherWiseAITheme
 
 class MainActivity : ComponentActivity() {
@@ -46,6 +47,20 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+private enum class PendingAction(val title: String, val message: String) {
+    SelectCity(
+        title = "Selecionar cidade",
+        message = "A seleção manual de cidade estará disponível em breve."
+    ),
+    CurrentLocation(
+        title = "Minha localização",
+        message = "A localização será solicitada somente quando você decidir utilizar esse recurso."
+    ),
+    AnalysisUnavailable(
+        title = "Análise indisponível",
+        message = "A análise por IA ainda não está disponível. Sua pergunta não foi enviada."
+    )
 }
 
 @Composable
@@ -63,8 +78,8 @@ private fun WeatherWiseApp() {
         else -> AppTab.Home
     }
 
-    var pendingMessage by rememberSaveable {
-        mutableStateOf<String?>(null)
+    var pendingAction by rememberSaveable {
+        mutableStateOf<PendingAction?>(null)
     }
 
     Scaffold(
@@ -82,12 +97,10 @@ private fun WeatherWiseApp() {
                 HomeScreen(
                     model = HomeDemoData.home,
                     onSelectCity = {
-                        pendingMessage =
-                            "A seleção manual de cidade estará disponível em breve."
+                        pendingAction = PendingAction.SelectCity
                     },
                     onUseCurrentLocation = {
-                        pendingMessage =
-                            "A localização será solicitada somente quando você decidir utilizar esse recurso."
+                        pendingAction = PendingAction.CurrentLocation
                     },
                     onPlanWithAI = {
                         navController.navigateToTab(AppTab.Planner)
@@ -95,7 +108,15 @@ private fun WeatherWiseApp() {
                 )
             },
             plannerContent = {
-                FeaturePlaceholder("Planejador em desenvolvimento")
+                PlannerScreen(
+                    city = HomeDemoData.home.city,
+                    onSelectCity = {
+                        pendingAction = PendingAction.SelectCity
+                    },
+                    onAnalyzePlan = { _ ->
+                        pendingAction = PendingAction.AnalysisUnavailable
+                    }
+                )
             },
             forecastContent = {
                 FeaturePlaceholder("Previsão em desenvolvimento")
@@ -107,21 +128,21 @@ private fun WeatherWiseApp() {
         )
     }
 
-    pendingMessage?.let { message ->
+    pendingAction?.let { action ->
         AlertDialog(
             onDismissRequest = {
-                pendingMessage = null
+                pendingAction = null
             },
             title = {
-                Text("Recurso em desenvolvimento")
+                Text(action.title)
             },
             text = {
-                Text(message)
+                Text(action.message)
             },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        pendingMessage = null
+                        pendingAction = null
                     }
                 ) {
                     Text("Entendi")
